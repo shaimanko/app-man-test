@@ -1,6 +1,12 @@
 # AppMan Pokédex (My Pokémon cards list)
 ### (*** Limit Time: 3 hours.)
 
+## Run locally
+
+Install dependencies with `npm install`, then run `npm start` to start the web app
+and API together. Create a production build with `npm run build`; run tests with
+`npm test`. The API can also be started separately with `npm run api`.
+
 We want you to build a web application with the following requirements:
 
 | User Story | Acceptance Criteria |
@@ -19,7 +25,7 @@ We want you to build a web application with the following requirements:
 ### 1. Base project (includes iPad layout screen, so cool!!)
 
 ### 2. Service API
-  - You can run service api by `yarn run api`
+  - You can run service api by `npm run api`
   - The endpoint to get Pokémon list is `[GET]http://localhost:3030/api/cards`
   - query
     - limit: default 20 item/

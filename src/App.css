@@ -1,140 +1,429 @@
-.App header h1 {
-    text-align: center;
+.App {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
 }
 
-.App .button-section {
-    text-align: center;
+.app-header {
+  display: flex;
+  flex: 0 0 100px;
+  align-items: center;
+  justify-content: center;
 }
 
-.App .button-section span {
-    font-size: 2em;
-    cursor: pointer;
+.app-header h1 {
+  margin: 0;
+  color: #080808;
+  font-family: 'Atma', cursive;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.collection-section {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px 22px;
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px 18px;
+}
+
+.card-item {
+  min-width: 0;
+  margin: 4px;
+  background: #f3f4f7;
+  box-shadow: 2px 2px #d5d6dc;
+}
+
+.card-item:hover {
+  box-shadow: 2px 2px #aeaeae;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: 140px 68px minmax(0, 1fr) 72px;
+  grid-template-areas:
+    "a b b i"
+    "a c f f"
+    "a d g g"
+    "a e h h"
+    "a j j j";
+  align-items: center;
+  gap: 6px 9px;
+  min-height: 218px;
+  padding: 10px;
+}
+
+.grid-container > .image {
+  grid-area: a;
+  width: 132px;
+  height: 188px;
+  justify-self: center;
+  object-fit: contain;
+}
+
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  color: #777;
+  font-size: 42px;
+}
+
+.grid-container > .name {
+  grid-area: b;
+  overflow: hidden;
+  margin: 0;
+  color: #141414;
+  font-family: 'Gaegu', cursive;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.add-button {
+  grid-area: i;
+  text-align: right;
+}
+
+.card-action {
+  border: 0;
+  background: transparent;
+  color: #f3f4f7;
+  cursor: pointer;
+  font-family: 'Atma', cursive;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.card-action.remove {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.card-item:hover .card-action,
+.card-item:focus-within .card-action,
+.card-action:focus-visible {
+  color: #dc7777;
+}
+
+.stat-label {
+  color: #101010;
+  font-family: 'Atma', cursive;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-label.hp {
+  grid-area: c;
+}
+
+.stat-bar.hp-bar {
+  grid-area: f;
+}
+
+.stat-label.str {
+  grid-area: d;
+}
+
+.stat-bar.str-bar {
+  grid-area: g;
+}
+
+.stat-label.weak {
+  grid-area: e;
+}
+
+.stat-bar.weak-bar {
+  grid-area: h;
+}
+
+.stat-track {
+  height: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e4e4e4;
+  box-shadow: 1px 2px #d4d4d4;
+}
+
+.stat-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f3701a;
+}
+
+.happiness-level {
+  display: flex;
+  grid-area: j;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 40px;
+}
+
+.happiness-level img {
+  width: 40px;
+  height: 40px;
+}
+
+.button-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 76px;
+  justify-content: center;
+  background: #ec5656;
+  box-shadow: inset 0 5px #d93338;
+}
+
+.open-modal-button {
+  position: absolute;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+  border: 0;
+  border-radius: 50%;
+  background: #ec5656;
+  box-shadow: 0 1px 5px #d93338;
+  color: #fff;
+  cursor: pointer;
+}
+
+.open-modal-button span {
+  display: block;
+  margin-top: -7px;
+  font-family: Arial, sans-serif;
+  font-size: 65px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .backdrop {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(71, 68, 68, 0.3);
-    padding: 50px;
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgb(0 0 0 / 64%);
 }
 
-.backdrop .modal {
-    background: #ffffff;
-    border-radius: 5px;
-    max-width: 70%;
-    min-height: 80%;
-    margin: 0 auto;
-    padding: 30px;
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 800px;
+  max-width: 100%;
+  height: 78%;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 14px #474444;
 }
 
-.show {
-    display: block;
+.search-controls {
+  display: flex;
+  flex: 0 0 58px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 10px;
+  border: 2px inset #e6e6e6;
 }
 
-.hide {
-    display: none;
+.type-search {
+  flex: 0 0 124px;
 }
 
-.backdrop .modal .search-input p {
-    border: 2px;
-    border-style: inset;
-    border-color: #e6e6e6;
-    border-image: initial;
+.type-search select {
+  width: 100%;
+  padding: 5px 2px;
+  border: 0;
+  background: #fff;
+  color: #555;
+  font-family: 'Gaegu', cursive;
+  font-size: 18px;
 }
 
-.backdrop .modal .search-input p input {
-    width: 96%;
-    padding: 0;
-    border: 0;
-    font-size: 16pt;
-    font-family: 'Gaegu';
+.name-search {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
 }
 
-.backdrop .modal .search-input p input:focus {
-    outline: none;
+.name-search input {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: #333;
+  font-family: 'Gaegu', cursive;
+  font-size: 24px;
 }
 
-.backdrop .modal .search-input p img {
-    vertical-align: middle;
+.name-search img {
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
-.backdrop .modal .item-section {
-    height: 400px;
-    overflow-y: auto;
+.item-section {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px;
 }
 
-.backdrop .modal .item-section .card-item {
-    background: #f3f4f7;
-    margin: 10px;
-    box-shadow: 2px 2px #d5d6dc;
+.search-results {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
-.backdrop .modal .item-section .card-item:hover {
-    box-shadow: 2px 2px #aeaeae;
+.search-results .grid-container {
+  grid-template-columns: 190px 68px minmax(0, 1fr) 72px;
+  min-height: 220px;
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .image {
-    grid-area: a;
+.search-results .grid-container > .image {
+  width: 135px;
+  height: 190px;
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .name {
-    grid-area: b;
-    font-size: 16pt;
+.status-message,
+.error-message {
+  padding: 20px;
+  text-align: center;
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .hp {
-    grid-area: c;
+.status-message {
+  color: #777;
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .hp-bar {
-    grid-area: f;
+.error-message {
+  color: #9f3131;
+  background: #fff0f0;
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .str {
-    grid-area: d;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .str-bar {
-    grid-area: g;
-}
-
-.backdrop .modal .item-section .card-item .grid-container > .weak {
-    grid-area: e;
-}
-
-.backdrop .modal .item-section .card-item .grid-container > .weak-bar {
-    grid-area: h;
-}
-
-.backdrop .modal .item-section .card-item .grid-container > .add-button {
-    grid-area: i;
-    text-align: right;
-    font-size: 16pt;
-    color: #f3f4f7;
-}
-
-.backdrop .modal .item-section .card-item .grid-container > .add-button > span {
-    cursor: pointer;
-}
-
-.backdrop .modal .item-section .card-item:hover .grid-container .add-button {
+@media (hover: none) {
+  .card-action {
     color: #dc7777;
+  }
 }
 
-.backdrop .modal .item-section .card-item .grid-container > .happiness-level {
-    grid-area: j;
+@media (max-width: 900px) {
+  .pokemon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-container,
+  .search-results .grid-container {
+    grid-template-columns: 140px 68px minmax(0, 1fr) 72px;
+  }
 }
 
-.backdrop .modal .item-section .card-item .grid-container {
-    padding: 10px;
-    display: grid;
-    grid-template-areas: 
-        "a b . i"
-        "a c f f"
-        "a d g g"
-        "a e h h"
-        "a j j j";
+@media (max-width: 540px) {
+  .app-header {
+    flex-basis: 72px;
+  }
+
+  .app-header h1 {
+    font-size: 32px;
+  }
+
+  .collection-section {
+    padding: 8px 8px 16px;
+  }
+
+  .grid-container,
+  .search-results .grid-container {
+    grid-template-columns: 92px 48px minmax(0, 1fr) 44px;
+    gap: 5px;
+    min-height: 150px;
+    padding: 8px;
+  }
+
+  .grid-container > .image,
+  .search-results .grid-container > .image {
+    width: 88px;
+    height: 130px;
+  }
+
+  .grid-container > .name {
+    font-size: 23px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+  }
+
+  .stat-track {
+    height: 15px;
+  }
+
+  .happiness-level {
+    min-height: 27px;
+  }
+
+  .happiness-level img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .card-action.add {
+    font-size: 18px;
+  }
+
+  .backdrop {
+    padding: 12px;
+  }
+
+  .modal {
+    height: 90%;
+  }
+
+  .search-controls {
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .type-search {
+    flex-basis: 92px;
+  }
+
+  .type-search select {
+    font-size: 16px;
+  }
+
+  .name-search input {
+    min-width: 0;
+    font-size: 20px;
+  }
 }
